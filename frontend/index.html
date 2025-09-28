@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Issue Tracker</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 min-h-screen p-4">
+
+  <div class="max-w-4xl mx-auto">
+
+    <h1 class="text-3xl font-bold text-center mb-6 text-gray-800">GitHub Issue Tracker</h1>
+
+    <!-- Create New Issue -->
+    <section class="bg-white p-4 rounded shadow mb-6">
+      <h2 class="text-xl font-semibold mb-3">Create New Issue</h2>
+      <input id="issue-title" placeholder="Issue title" class="w-full p-2 border rounded mb-2">
+      <textarea id="issue-body" placeholder="Issue details" class="w-full p-2 border rounded mb-2"></textarea>
+      <button onclick="createIssue()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">Create Issue</button>
+    </section>
+
+    <!-- Filters -->
+    <section class="flex justify-between mb-4">
+      <div>
+        <button onclick="loadIssues('all')" class="filter-btn bg-gray-300 hover:bg-gray-400 px-3 py-1 rounded mr-2">All</button>
+        <button onclick="loadIssues('open')" class="filter-btn bg-green-300 hover:bg-green-400 px-3 py-1 rounded mr-2">Open</button>
+        <button onclick="loadIssues('closed')" class="filter-btn bg-red-300 hover:bg-red-400 px-3 py-1 rounded">Closed</button>
+      </div>
+      <input type="text" id="search-keyword" placeholder="Search..." class="p-2 border rounded" oninput="loadIssues(currentFilter, this.value)">
+    </section>
+
+    <!-- Issues List -->
+    <ul id="issue-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></ul>
+
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="edit-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+    <div class="bg-white p-4 rounded shadow w-96">
+      <h2 class="text-xl font-semibold mb-3">Edit Issue</h2>
+      <input id="edit-title" class="w-full p-2 border rounded mb-2">
+      <textarea id="edit-body" class="w-full p-2 border rounded mb-2"></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal()" class="px-3 py-1 bg-gray-400 rounded hover:bg-gray-500">Cancel</button>
+        <button onclick="saveEdit()" class="px-3 py-1 bg-blue-500 rounded hover:bg-blue-600 text-white">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
